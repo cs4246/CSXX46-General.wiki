@@ -37,6 +37,11 @@ These are some of the datasets which you can use to get started with your proble
 * [European Union Open Data Portal](https://data.europa.eu/euodp/en/data/) 
 * [US Healthcare Data](https://healthdata.gov/)
 
+## Planners
+
+* [AIPlan4EU](https://www.aiplan4eu-project.eu/): A toolkit to build powerful and various planners.
+* [PANDA](https://www.uni-ulm.de/en/in/institute-of-artificial-intelligence/research/software/panda/): a project to plan and act in network decomposition architectures, e.g., hierarchical planning.
+
 ## Libraries
 
 * [PyTorch](https://pytorch.org/): open-source deep learning framework.
