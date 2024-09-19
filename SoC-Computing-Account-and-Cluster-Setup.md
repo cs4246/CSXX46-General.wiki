@@ -19,7 +19,7 @@ Three steps to get access to SoC Compute Cluster:
 
 ![](https://imgur.com/xNn7QAu.png)
 
-* **Setup SoC VPN** (you would need to connect to a VPN if you are outside SoC network) <https://dochub.comp.nus.edu.sg/cf/guides/network/vpn>. Feel free to use the clients mentioned in the guide. The VPN configuration details are as follows:
+* **Setup SoC VPN Using FortiClient** (needed if you are outside SoC network) <https://dochub.comp.nus.edu.sg/cf/guides/network/vpn>. The VPN configuration details are as follows:
    * Connection Name: SoC VPN
    * Remote Gateway: webvpn.comp.nus.edu.sg (or staffvpn.comp.nus.edu.sg for staff users)
    * Port: 443
@@ -27,4 +27,62 @@ Three steps to get access to SoC Compute Cluster:
    * Password: NUSNET password
    * Client Certificate: No
 
-* **Access the cluster:** Follow the instructions [here](https://dochub.comp.nus.edu.sg/cf/guides/compute-cluster/access) to access the compute cluster.
+## **Access the [SOC Compute Cluster](https://dochub.comp.nus.edu.sg/cf/guides/compute-cluster/access) Using Slurm:** 
+* Slurm is a resource management and job scheduling tool used by SOC for the sharing of GPUs
+* Here are the [GPUs that are available](https://dochub.comp.nus.edu.sg/cf/guides/compute-cluster/gpu) and here is the [Quick Start Guide](https://dochub.comp.nus.edu.sg/cf/guides/compute-cluster/slurm-quick)
+### Step by step guide:
+1. Log in to the Slurm Login Nodes by running the command `<your_soc_account_id>@xlogin.comp.nus.edu.sg` and enter your password on your terminal (e.g. Windows Powershell)
+    * This is essentially your workspace (I think you get 500GB). You can git clone repositories and setup your conda environments here. You might have to install conda yourself; before that, try running `source ~/.bashrc` first to see if conda is already installed. If it is, your terminal will look like this: 
+![image](https://github.com/user-attachments/assets/c7290c5d-69aa-41ef-854c-31b61956db7f)
+2. For this example, we have the following file structure:
+    ```
+    project
+    │   README.md
+    │   main.py    
+    │   run_slurm_job.sh
+    └───networks
+    │   │   GPT5.py
+    │   │   BestNeuralNetWork.py
+    │   │
+    │   └───utils
+    │       │   dataloader.py
+    │       │   replay_buffer.py
+    │       │   ...
+    │   
+    └───slurm
+        │   my_run_01.out
+        │   my_run_02.out
+    ```
+   * The file we want to typically run in the terminal is `main.py`
+   * `run_slurm_job.sh` is the file we will actually run and it contains instructions to tell slurm the configurations of our run e.g. gpu type.
+   *  You should create a `slurm` directory for slur to place the `.out` file of the job that is running; it shows the outputs of your job
+3. Your `run_slurm_job.sh` should look something like this:
+
+    ```
+    #!/bin/bash
+    #SBATCH --job-name=my_run_03            # This is the job name that will appear when you search for your jobs on slurm
+    #SBATCH --output=slurm/my_run_03.out    # This is the directory of the output file where slurm will show you the output of your run. 
+                                            # You have to create the slurm directory yourself.
+    #SBATCH --time=30:00:00                 # Time limit hrs:min:sec (set your appropriate time for your job, you can cancel earlier)
+    #SBATCH --cpus-per-task=4               # Number of CPU cores per task (adjust as needed)
+    #SBATCH --gres=gpu:a100-40:1            # Request for 1 a100 40GB GPU (see link on available GPUs)
+    #SBATCH --mem=10GB                      # GPU VRAM needed 
+
+    # Activate your conda environment
+    source ~/.bashrc
+    conda activate MyCondaEnv
+
+    # Run the Python Script
+    python main.py
+    ```
+    * Not all settings are required. 
+    * When in doubt, you can ask ChatGPT (or the Tutors). Slurm is a widely used tool
+4. Useful Slurm Commands:
+    * `sbatch run_slurm_job.sh` : runs the commands in the `.sh` file based on your configurations
+    * `squeue -u <your_soc_account_id>` : shows the jobs that you have queued up / running. Use this to check whether your run is successfully submitted.
+    * `scancel <your_job_id>` : you can view your job id with `squeue`
+    * ask chatGPT if you are wondering what else you can do e.g. you can sort the runs by runtime, check gpu availability
+5. Refer to the documentation for further information, usage policy, terms of use etc. 
+6. Enjoy.
+    
+
