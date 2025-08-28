@@ -58,7 +58,7 @@ These are some of the datasets which you can use to get started with your proble
 
 ## Appendix: AI Planning and Decision Making Competitions  
 
-These platforms let you explore advanced AI planning, reasoning, and decision making, beyond standard machine learning. They are good sources for projects and hands-on experience.  
+These platforms let you explore advanced AI planning, reasoning, and decision making, beyond standard machine learning. They are good sources for projects and hands-on experience.
 
 ---
 
