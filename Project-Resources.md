@@ -79,7 +79,7 @@ These platforms let you explore advanced AI planning, reasoning, and decision ma
 |--------------------------------------|-----------------------------------------------|---------------------------------------------|------|
 | **Flatland Challenge**               | Multi-agent railway scheduling and pathfinding | Combines symbolic planning and reinforcement learning | [aicrowd.com/challenges/flatland-challenge](https://www.aicrowd.com/challenges/flatland-challenge) |
 | **MineRL Competition (NeurIPS)**     | Hierarchical decision making in Minecraft      | Blends planning, RL, and imitation learning | [minerl.io/competition](https://minerl.io/competition) |
-| **Lux AI Challenge – Season 3 (NeurIPS/Kaggle)** | Multi-agent meta-learning at scale, with evolving games and partial observability | Pushes agents to adapt, explore, and plan under dynamic conditions | [neurips.cc](https://neurips.cc) / [kaggle.com](https://www.kaggle.com/competitions/lux-ai-season-3) |
+| **Lux AI Challenge – Season 3 (NeurIPS/Kaggle)** | Multi-agent meta-learning at scale, with evolving games and partial observability | Pushes agents to adapt, explore, and plan under dynamic conditions | [neurips.cc](https://[neurips.cc](https://neurips.cc/virtual/2024/competition/84798)/virtual/2024/competition/8479) / [kaggle.com](https://www.kaggle.com/competitions/lux-ai-season-3) |
 
 ---
 
