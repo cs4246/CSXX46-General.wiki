@@ -88,7 +88,6 @@ These platforms let you explore advanced AI planning, reasoning, and decision ma
 | Competition                          | Focus                                          | Why It’s Relevant                           | Link |
 |--------------------------------------|-----------------------------------------------|---------------------------------------------|------|
 | **RoboCup Rescue Simulation**        | Disaster response and resource planning        | Classic domain for multi-agent planning under uncertainty | [rescuesim.robocup.org](https://rescuesim.robocup.org) |
-| **Digital Twin & Smart City Challenges** | Scheduling, optimization, and planning in simulated urban/industrial settings | Often organized under ICAPS workshops or industry tracks | [icaps-conference.org/challenges](https://icaps-conference.org/challenges) |
 
 ---
 
