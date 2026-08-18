@@ -19,20 +19,17 @@ Three steps to get access to SoC Compute Cluster:
 
 ![](https://imgur.com/xNn7QAu.png)
 
-* **Setup SoC VPN Using FortiClient** (needed if you are outside SoC network) <https://dochub.comp.nus.edu.sg/cf/guides/network/vpn>. The VPN configuration details are as follows:
-   * Connection Name: SoC VPN
-   * Remote Gateway: webvpn.comp.nus.edu.sg (or staffvpn.comp.nus.edu.sg for staff users)
-   * Port: 443
-   * Username: NUSNET id (without domain)
-   * Password: NUSNET password
-   * Client Certificate: No
+## Setup NUS VPN
+* NUS VPN is needed if you are accessing the SOC compute cluster from outside of SOC
+* **Installation for nVPN**: <https://nusit.nus.edu.sg/eguides/> 
+* After installation, follow the instructions here to login <https://nusit-dwp.onbmc.com/dwp/app/#/knowledge/KBA00027504/rkm>
 
 ## **Access the [SOC Compute Cluster](https://dochub.comp.nus.edu.sg/cf/guides/compute-cluster/access) Using Slurm:** 
 * Slurm is a resource management and job scheduling tool used by SOC for the sharing of GPUs
 * Here are the [GPUs that are available](https://dochub.comp.nus.edu.sg/cf/guides/compute-cluster/gpu) and here is the [Quick Start Guide](https://dochub.comp.nus.edu.sg/cf/guides/compute-cluster/slurm-quick)
 ### Step by step guide:
-1. Log in to the Slurm Login Nodes by running the command `<your_soc_account_id>@xlogin.comp.nus.edu.sg` and enter your password on your terminal (e.g. Windows Powershell)
-    * This is essentially your workspace (I think you get 500GB). You can git clone repositories and setup your conda environments here. You might have to install conda yourself; before that, try running `source ~/.bashrc` first to see if conda is already installed. If it is, your terminal will look like this: <br /> 
+1. Log in to the Slurm Login Nodes (using SOC Jump Host) by running the command `ssh -J <your_soc_account_id>@stujump.comp.nus.edu.sg <your_soc_account_id>@xlogin.comp.nus.edu.sg` and enter your password on your terminal (e.g. Windows Powershell). For more information on SOC Jump Host, refer to: <https://dochub.comp.nus.edu.sg/cf/guides/sjump/start>
+    * This is essentially your workspace with 500GB storage. You can git clone repositories and setup your conda environments here. You might have to install conda yourself; before that, try running `source ~/.bashrc` first to see if conda is already installed. If it is, your terminal will look like this: <br /> 
 ![image](https://github.com/user-attachments/assets/c7290c5d-69aa-41ef-854c-31b61956db7f)
     * You can use the nano text editor to edit your files
 2. For this example, we have the following file structure:
@@ -67,7 +64,7 @@ Three steps to get access to SoC Compute Cluster:
     #SBATCH --time=30:00:00                 # Time limit hrs:min:sec (set your appropriate time for your job, you can cancel earlier)
     #SBATCH --cpus-per-task=4               # Number of CPU cores per task (adjust as needed)
     #SBATCH --gres=gpu:a100-40:1            # Request for 1 a100 40GB GPU (see link on available GPUs)
-    #SBATCH --mem=10GB                      # GPU VRAM needed 
+    #SBATCH --mem=10GB                      # CPU Mem needed 
 
     # Activate your conda environment
     source ~/.bashrc
@@ -86,6 +83,37 @@ Three steps to get access to SoC Compute Cluster:
     * `scancel <your_job_id>` : cancel your jobs that are submitted. You can view your job id with `squeue`.
     * ask chatGPT if you are wondering what else you can do e.g. you can sort the runs by runtime, check gpu availability
 6. Refer to the documentation for further information, usage policy, terms of use etc. 
-7. Enjoy.
+
+## NUS HPC Compute
+* If you need more compute, you are also eligible to use NUS HPC servers: <https://nusit.nus.edu.sg/hpc/introductory-guide-for-new-hpc-users/>
+* Follow the guides in the link above for account registration, as well as tutorials on how to use the system,
+* You will get 1000 free hours for vanda (A40 gpus)
+* You do not need jump host or vpn to connect. You can connect with the command: `ssh <your_NUS-ID>@vanda.nus.edu.sg`
+* Here is an example script to run
+```
+#!/bin/bash
+#PBS -j oe
+#PBS -N my_job_name                                                                  #Select your job name
+#PBS -q auto
+##PBS -l select=1:ngpus=1                                                            #Select the number of GPUs you need
+#PBS -l select=2:ncpus=4:mpiprocs=1:ompthreads=36:mem=30gb:ngpus=1                   #Select the number CPUs and CPU memory 
+#PBS -l walltime=60:00:00                                                            #Select the run time needed
+cd $PBS_O_WORKDIR                                                                    #These are boilerplate commands needed
+image="/app1/common/singularity-img/hopper/cuda/cuda_12.1.0-cudnn8-devel-u20.04.sif"
+module load singularity
+singularity exec -e $image bash << EOF > stdout.$PBS_JOBNAME 2> stderr.$PBS_JOBNAME
+
+python -c "print('LOADED SINGULARITY SUCCESSFULLY')"
+
+source ~/.bashrc
+
+python -c "print('SOURCED SUCCESS')"
+conda activate my_conda_environment                                                  #Activate your conda environment
+python -c "print('ACTIVATED ENV SUCCESS')"
+
+scripts/my_training_script.sh                                                        #Run your training script
+
+EOF
+```
     
 
