@@ -29,7 +29,8 @@ Three steps to get access to SoC Compute Cluster:
 * Here are the [GPUs that are available](https://dochub.comp.nus.edu.sg/cf/guides/compute-cluster/gpu) and here is the [Quick Start Guide](https://dochub.comp.nus.edu.sg/cf/guides/compute-cluster/slurm-quick)
 ### Step by step guide:
 1. Log in to the Slurm Login Nodes (using SOC Jump Host) by running the command `ssh -J <your_soc_account_id>@stujump.comp.nus.edu.sg <your_soc_account_id>@xlogin.comp.nus.edu.sg` and enter your password on your terminal (e.g. Windows Powershell). For more information on SOC Jump Host, refer to: <https://dochub.comp.nus.edu.sg/cf/guides/sjump/start>
-    * This is essentially your workspace with 500GB storage. You can git clone repositories and setup your conda environments here. You might have to install conda yourself; before that, try running `source ~/.bashrc` first to see if conda is already installed. If it is, your terminal will look like this: <br /> 
+    * This is essentially your workspace with 500GB storage. 
+    * You can git clone repositories and setup your conda environments here. You might have to install conda yourself; before that, try running `source ~/.bashrc` first to see if conda is already installed. If it is, your terminal will look like this: <br /> 
 ![image](https://github.com/user-attachments/assets/c7290c5d-69aa-41ef-854c-31b61956db7f)
     * You can use the nano text editor to edit your files
 2. For this example, we have the following file structure:
