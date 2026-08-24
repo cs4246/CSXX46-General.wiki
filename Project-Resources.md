@@ -79,7 +79,7 @@ These platforms let you explore advanced AI planning, reasoning, and decision ma
 ### 2.  Archived Competitions with Reusable Environments
 
 | Resource                          | Focus and Use                                          |  Status and Link |
-|--------------------------------------|-----------------------------------------------|---------------------------------------------|------|
+|--------------------------------------|-----------------------------------------------|------|
 | **Multi-Agent Programming Contest / MASSim**               | Cooperative agents with limited local information, coordinated task completion, multi-agent programming, and norm-sensitive scenarios | Last competition held in 2022; no confirmed next date; [official site](https://multiagentcontest.org/) ([Multi-Agent Programming Contest](https://multiagentcontest.org/)) |
 | **MineRL / BASALT**     | Minecraft-based sequential decision making, sample-efficient RL, imitation learning, human feedback, and tasks without predefined reward functions | Last BASALT competition held at NeurIPS 2022; [MineRL repository](https://github.com/minerllabs/minerl) ([Proceedings of Machine Learning Research](https://proceedings.mlr.press/v220/milani23a.html)) |
 | **Lux AI Challenge – Season 3** | Multi-agent 1v1 strategy-game agents using programmed policies, imitation learning, RL, or meta-learning  | Closed on 24 March 2025; environment and submissions remain useful for projects; [Kaggle page](https://www.kaggle.com/competitions/lux-ai-season-3) ([Kaggle](https://www.kaggle.com/competitions/lux-ai-season-3)) |
