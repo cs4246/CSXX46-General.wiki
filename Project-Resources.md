@@ -58,7 +58,9 @@ These are some of the datasets which you can use to get started with your proble
 
 ## Appendix: AI Planning and Decision Making Competitions  
 
-These platforms let you explore advanced AI planning, reasoning, and decision making, beyond standard machine learning. They are good sources for projects and hands-on experience.
+These resources support hands-on work in automated planning, scheduling, sequential decision making, multi-agent coordination, reinforcement learning, and adaptive agents. They complement standard machine-learning projects by emphasising long-horizon decisions, coordination, uncertainty, and adaptation. 
+
+(Links and status verified 21 August 2026.) Competition schedules change, please consult the official pages. Completed competitions are included only where their environments, starter kits, benchmarks, or results remain useful for projects. 
 
 ---
 
