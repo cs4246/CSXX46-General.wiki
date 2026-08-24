@@ -62,7 +62,7 @@ These platforms let you explore advanced AI planning, reasoning, and decision ma
 
 ---
 
-### 1. Formal Planning Competitions  
+### 1. Recent and Recurring Competitions
 
 | Competition                          | Focus                                          | Why It’s Relevant                           | Link |
 |--------------------------------------|-----------------------------------------------|---------------------------------------------|------|
