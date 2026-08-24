@@ -93,6 +93,12 @@ These platforms let you explore advanced AI planning, reasoning, and decision ma
 | **MiniGrid**        | Configurable grid worlds involving navigation, objects, keys, doors, mazes, and hierarchical missions      | Lightweight environment for planning, RL, curriculum learning, and grounded instruction following | [Official documentation](https://minigrid.farama.org/)([GitHub](https://github.com/Farama-Foundation/MiniGrid)) |
 | **PettingZoo**        | Cooperative, competitive, turn-based, and simultaneous-action multi-agent environments      | Maintained standard API and reference environments for multi-agent RL and sequential decision making | [Official documentation](https://pettingzoo.farama.org/)([PettingZoo](https://pettingzoo.farama.org/)) |
 
+### Useful Competition Portals 
+For new competition cycles, use the following official discovery pages rather than generic conference homepages: 
+* [ICAPS Competition Archive](https://www.icaps-conference.org/competitions/) for automated planning and scheduling competitions. ([ICAPS](https://www.icaps-conference.org/competitions/)) 
+* [AAMAS 2026 Competitions](https://cyprusconferences.org/aamas2026/competitions/) for multi-agent planning, routing, adaptation, games, and coordination challenges. ([Cyprus Conferences](https://cyprusconferences.org/aamas2026/competitions/)) 
+* [NeurIPS 2026 Competitions](https://blog.neurips.cc/2026/07/28/neurips-2026-competitions-announced/) for the latest accepted machine-learning, agent, robotics, optimisation, and evaluation competitions. Sixteen competitions were announced on 28 July 2026; participation schedules vary by competition. ([blog.neurips.cc](https://blog.neurips.cc/2026/07/28/neurips-2026-competitions-announced/))
+
 ---
 
 
