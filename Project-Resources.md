@@ -76,31 +76,24 @@ These platforms let you explore advanced AI planning, reasoning, and decision ma
 
 ---
 
-### 2. RL-Integrated Planning Competitions  
+### 2.  Archived Competitions with Reusable Environments
 
-| Competition                          | Focus                                          | Why It’s Relevant                           | Link |
+| Resource                          | Focus and Use                                          |  Status and Link |
 |--------------------------------------|-----------------------------------------------|---------------------------------------------|------|
-| **Flatland Challenge**               | Multi-agent railway scheduling and pathfinding | Combines symbolic planning and reinforcement learning | [aicrowd.com/challenges/flatland-challenge](https://www.aicrowd.com/challenges/flatland-challenge) |
-| **MineRL Competition (NeurIPS)**     | Hierarchical decision making in Minecraft      | Blends planning, RL, and imitation learning | [minerl.io/competition](https://minerl.io/competition) |
-| **Lux AI Challenge – Season 3 (NeurIPS/Kaggle)** | Multi-agent meta-learning at scale, with evolving games and partial observability | Pushes agents to adapt, explore, and plan under dynamic conditions | [neurips.cc](https://neurips.cc/virtual/2024/competition/84798) / [kaggle.com](https://www.kaggle.com/competitions/lux-ai-season-3) |
+| **Multi-Agent Programming Contest / MASSim**               | Cooperative agents with limited local information, coordinated task completion, multi-agent programming, and norm-sensitive scenarios | Last competition held in 2022; no confirmed next date; [official site](https://multiagentcontest.org/) ([Multi-Agent Programming Contest](https://multiagentcontest.org/)) |
+| **MineRL / BASALT**     | Minecraft-based sequential decision making, sample-efficient RL, imitation learning, human feedback, and tasks without predefined reward functions | Last BASALT competition held at NeurIPS 2022; [MineRL repository](https://github.com/minerllabs/minerl) ([Proceedings of Machine Learning Research](https://proceedings.mlr.press/v220/milani23a.html)) |
+| **Lux AI Challenge – Season 3** | Multi-agent 1v1 strategy-game agents using programmed policies, imitation learning, RL, or meta-learning  | Closed on 24 March 2025; environment and submissions remain useful for projects; [Kaggle page](https://www.kaggle.com/competitions/lux-ai-season-3) ([Kaggle](https://www.kaggle.com/competitions/lux-ai-season-3)) |
 
 ---
 
-### 3. Simulation-Based Planning  
+### 3. Benchmark Environments — Not Competitions  
 
-| Competition                          | Focus                                          | Why It’s Relevant                           | Link |
+| Environment                          | Focus                                          | Why It Is Relevant                           | Link |
 |--------------------------------------|-----------------------------------------------|---------------------------------------------|------|
-| **RoboCup Rescue Simulation**        | Disaster response and resource planning        | Classic domain for multi-agent planning under uncertainty | [rescuesim.robocup.org](https://rescuesim.robocup.org) |
+| **MiniGrid**        | Configurable grid worlds involving navigation, objects, keys, doors, mazes, and hierarchical missions      | Lightweight environment for planning, RL, curriculum learning, and grounded instruction following | [Official documentation](https://minigrid.farama.org/)([GitHub](https://github.com/Farama-Foundation/MiniGrid)) |
+| **PettingZoo**        | Cooperative, competitive, turn-based, and simultaneous-action multi-agent environments      | Maintained standard API and reference environments for multi-agent RL and sequential decision making | [Official documentation](https://pettingzoo.farama.org/)([PettingZoo](https://pettingzoo.farama.org/)) |
 
 ---
-
-### 4. Emerging Benchmarks & Community Challenges  
-
-| Challenge                            | Focus                                          | Why It’s Relevant                           | Link |
-|--------------------------------------|-----------------------------------------------|---------------------------------------------|------|
-| **MiniGrid / ProcGen**               | Procedurally generated RL environments for long-horizon planning | Widely used in NeurIPS competitions and generalization research | [gym.openai.com](https://gym.openai.com) |
-| **AI for Good Challenges (ITU, UN, XPRIZE)** | AI for sustainability, climate, healthcare, and ESG | Connects planning and decision making to societal impact | [aiforgood.itu.int](https://aiforgood.itu.int) |
-| **AI Safety & Alignment Contests**    | Safe planning, reward shaping, value alignment | Community-led events exploring responsible-by-design AI | [alignment.dev](https://alignment.dev) |
 
 
 ## Miscellaneous
